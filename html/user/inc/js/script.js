@@ -405,4 +405,18 @@ $(function () {
   }
 
   focusFromSelfCheck();
+  // 아코디언 토글
+  $(document).on('click', '.info_acc_header', function() {
+    const $header = $(this);
+    const $body = $header.next('.info_acc_body');
+    const isOpen = $header.hasClass('is-open');
+
+    $header.toggleClass('is-open');
+    $body.stop().slideToggle(220);
+
+    const $txtNode = $header.find('.acc_toggle_txt')[0].firstChild;
+    if ($txtNode) {
+      $txtNode.nodeValue = isOpen ? '펼쳐보기 ' : '접기 ';
+    }
+  });
 });

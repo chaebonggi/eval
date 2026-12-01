@@ -239,7 +239,7 @@
                         <div class="colspan2">
                             <div class="flex jcbetween">
                                 <label for="type">영농 형태 <span class="required">*</span></label>
-                                <span class="material-symbols-outlined tooltip" data-tooltips="※ 축산과 경종&middot;원예를 함께하는 경우 '복합영농'을 선택하고, 부품목란과 판매계획의 부품목 행과 함께 기재합니다.">info</span>
+                                <span class="material-symbols-outlined tooltip" data-tooltips="※ 영농 형태는 1~5년차 계획 전체를 기준으로 선택 (선정 이후 다른 품목·축종을 추가할 계획이면 복합영농)">info</span>
                             </div>
                             <select id="type">
                                 <option value="">영농 형태를 선택하세요.</option>
@@ -253,8 +253,8 @@
                         </div>
                         <div class="colspan2">
                             <div class="flex jcbetween">
-                                <label for="cate">농업 분야 대분류 <span class="required">*</span></label>
-                                <span class="material-symbols-outlined tooltip" data-tooltips="※ 딸기&middot;토마토&middot;수박&middot;참외&middot;오이&middot;멜론 등 과채류는 '과수'가 아니라 '채소'로 분류됩니다.&#10;세부 품목과 대분류가 일치하는지 확인해 주십시오.">info</span>
+                                <label for="cate">농업 분야 대분류 (주품목 기준) <span class="required">*</span></label>
+                                <span class="material-symbols-outlined tooltip" data-tooltips="※ 농업 분야 대분류는 주품목 기준으로 선택 - 규모 기준(재배면적 ↔ 사육규모)이 정해짐 &middot; 생산량 단위는 판매 단가 단위와 같게 기재 &middot; 품목군별 예시는 아래 [농업 분야 분류 기준 및 품목군별 예시] 참고">info</span>
                             </div>
                             <select id="cate">
                                 <option value="">농업 분야 대분류를 선택하세요.</option>
@@ -270,15 +270,15 @@
                             </select>
                         </div>
                         <div class="colspan2">
-                            <label for="detail">세부 품목&middot;축종 <span class="required">*</span></label>
+                            <label for="detail">주품목&middot;주축종 (세부 품목&middot;축종) <span class="required">*</span></label>
                             <input type="text" id="detail" value="" placeholder="예: 토마토" />
                         </div>
                         <div class="colspan2">
-                            <label for="main">품종&middot;계통 (주력)</label>
+                            <label for="main">주품목 품종&middot;계통 (주력) </label>
                             <input type="text" id="main" value="" placeholder="예: 베타(완숙토마토)" />
                         </div>
                         <div class="colspan4">
-                            <label for="both1">부품목 (있을 시 &middot; 최대 4개)</label>
+                            <label for="both1">부품목(축종 포함)</label>
                             <div class="response_table">
                                 <div>
                                     <input type="text" id="both1" value="" placeholder="부품목 1" />
@@ -293,7 +293,86 @@
                                     <input type="text" id="both4" value="" placeholder="부품목 4" />
                                 </div>
                             </div>
-                            <span class="info">※ 부품목은 복합영농만 기재 - 예: 식량 벼, 원예 딸기&middot;토마토, 축산 한우&middot;양돈</span>
+                            <span class="info">※ 주품목 1개와 부품목 최대 4개, 총 5개까지만 입력</span><br>
+                            <span class="info">※부품목은 복합영농(주품목 외 다른 품목&middot;축종을 함께 경영 - 선정 이후 추가할 계획 포함)만 왼쪽 칸부터 기재(축종 포함) &middot; 3. 영농수행 계획 내 판매 계획의 부품목 행에서 품목 선택</span><br>
+                            <span class="info">※ 복합영농 : 주품목 외에 다른 품목&middot;축종을 함께 경영하는 경우 (예: 토마토+한우, 고추+배추&middot;마늘 등)</span>
+                        </div>
+                        <div class="colspan4">
+                            <div class="info_accordion">
+                                <button type="button" class="info_acc_header">
+                                    <span>[참고] 농업 분야 분류 기준 및 품목군별 예시 - 영농 형태&middot;농업 분야 대분류 선택 시 참고</span>
+                                    <span class="acc_toggle_txt">펼쳐보기 <span class="material-symbols-outlined">stat_minus_1</span></span>
+                                </button>
+                                <div class="info_acc_body">
+                                    <div class="guide type_notice">
+                                        ※ 분류 기준: 한국표준산업분류(제11차)의 농업 분류 체계(작물 재배업&middot;축산업&middot;작물재배 및 축산 복합농업)를 따르며, 시설&middot;노지 구분은 Ⅰ-5 재배유형에서 따로 기재<br/>
+                                        ※ 축산 범위: 축산법상 가축 기준 - 꿀벌(축산법 시행령 제2조)과 「가축으로 정하는 기타 동물」 고시로 지정된 곤충은 가축에 해당하며, 한국표준산업분류에서도 양봉업&middot;곤충류 사육&middot;양잠업을 축산업에 포함<br/>
+                                        ※ 영농 형태는 신청자 단위 구분이고, 농업 분야 대분류는 이를 품목 단위로 한 단계 더 나눈 것 (아래 표의 좌우 대응)<br/>
+                                        ※ 품목군별 예시를 보고 주품목이 속한 대분류를 선택 - 예시에 없는 품목은 가장 가까운 품목군을 선택하고, 판단이 어려우면 「기타」 선택
+                                    </div>
+                                    <div class="tbl_wrap gap">
+                                        <table>
+                                            <caption>농업 분야 분류 기준 및 품목군별 예시</caption>
+                                            <colgroup>
+                                                <col width="170">
+                                                <col width="180">
+                                                <col>
+                                            </colgroup>
+                                            <thead>
+                                                <tr>
+                                                    <th>영농 형태 (6개)</th>
+                                                    <th>농업 분야 대분류 (8개)</th>
+                                                    <th>품목군별 예시 (품목&middot;축종)</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <tr>
+                                                    <td>식량작물</td>
+                                                    <td class="tacenter">식량작물</td>
+                                                    <td>벼, 보리, 밀, 콩, 옥수수, 감자, 고구마 등</td>
+                                                </tr>
+                                                <tr>
+                                                    <td rowspan="3">원예(채소&middot;과수&middot;화훼)</td>
+                                                    <td class="tacenter">채소</td>
+                                                    <td>고추, 배추, 무, 마늘, 양파, 토마토, 딸기, 수박 등 (딸기&middot;토마토 등 과채류는 채소)</td>
+                                                </tr>
+                                                <tr>
+                                                    <td class="tacenter">과수</td>
+                                                    <td>사과, 배, 포도, 감귤, 복숭아, 블루베리 등</td>
+                                                </tr>
+                                                <tr>
+                                                    <td class="tacenter">화훼</td>
+                                                    <td>국화, 장미, 백합, 난, 관엽식물 등</td>
+                                                </tr>
+                                                <tr>
+                                                    <td rowspan="2">특용&middot;약용작물&middot;버섯</td>
+                                                    <td class="tacenter">특용&middot;약용작물</td>
+                                                    <td>인삼, 더덕&middot;도라지 등 약초, 참깨&middot;들깨, 차 등</td>
+                                                </tr>
+                                                <tr>
+                                                    <td class="tacenter">버섯</td>
+                                                    <td>표고, 느타리, 새송이, 팽이 등</td>
+                                                </tr>
+                                                <tr>
+                                                    <td>축산(꿀벌&middot;곤충 포함)</td>
+                                                    <td class="tacenter">축산(꿀벌&middot;곤충 포함)</td>
+                                                    <td>한우&middot;젖소, 양돈, 산란계&middot;육계, 염소, 꿀벌(양봉), 곤충(흰점박이꽃무지&middot;갈색거저리 등), 누에 등</td>
+                                                </tr>
+                                                <tr>
+                                                    <td>기타</td>
+                                                    <td class="tacenter">기타</td>
+                                                    <td>종자, 묘목 등 위에 해당하지 않는 품목</td>
+                                                </tr>
+                                                <tr>
+                                                    <td>복합영농</td>
+                                                    <td class="tacenter">주품목이 속한 대분류 선택<br/>(부품목은 품목별 선택)</td>
+                                                    <td>주품목 외에 다른 품목&middot;축종을 함께 경영하는 경우 (예: 토마토+한우, 고추+배추&middot;마늘 등), 작물끼리 함께 경영하거나 선정 이후 추가할 계획인 경우도 포함 &middot; 주품목 1개와 부품목 최대 4개, 총 5개까지 입력</td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                </div>
+                            </div>
                         </div>
                     </div>
                     <h3 id="step0105" class="gap_top"><span>05</span>현재 영농 규모<span class="desc">(신청 시점 &middot; 본인 명의 소유&middot;임차 기준 &middot; 재배면적은 주&middot;부품목 합산 총면적, 평 단위 / 1평 = 3.3m<sup>2</sup>)</span></h3>
@@ -301,7 +380,7 @@
                         <div class="colspan4 gap_minus">
                             <div class="guide">
                                 ※ 신청 시점에 본인 명의(소유&middot;임차) 영농기반에서 재배&middot;사육 중인 현재 규모를 기재 - 창업농(독립경영 1~3년차)은 필수 기재, 예비농업인 등 현재 재배&middot;사육 중인 규모가 없으면 공란으로 두며 부모 명의 기반은 기재하지 않습니다.<br>
-                                ※ 축사&middot;부지 면적은 2.영농진입 준비도-2 영농기반 소재지의 면적란에 기재하며, (가) 재배유형 「기타」에는 기재하지 않습니다.
+                                ※ 사업 선정 이후 1~5년차 계획 규모는 6. 5개년 종합표에 별도로 작성하며, 이 표의 값은 6. 5개년종합표 1년차로 자동 복사되지 않음 &middot; 복합영농은 해당하는 (가)&middot;(나)를 모두 작성
                             </div>
                         </div>
                         <div class="colspan4">
@@ -331,7 +410,7 @@
                                             <td class="taright"><span id="total-area">0</span></td>
                                             <td class="taright"><span id="total-ratio">0.0</span>%</td>
                                             <td></td>
-                                            <td>개시&middot;현재 규모</td>
+                                            <td>신청 시첨 현재 규모</td>
                                         </tr>
                                     </tfoot>
                                     <tbody>
