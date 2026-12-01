@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>평가관리시스템 - 종합평가 결과</title>
+    <link rel="preload" as="style" crossorigin="anonymous" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css" />
+    <link rel="preload" href="https://code.jquery.com/jquery-2.2.4.min.js" as="script">
+    <script src="https://code.jquery.com/jquery-2.2.4.min.js" integrity="sha256-BbhdlvQf/xTY9gja0Dq3HiwQF8LaCRTXxZKRutelT44=" crossorigin="anonymous"></script>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" />
+    <link rel="stylesheet" href="inc/css/krds.min.css" />
+    <link rel="stylesheet" href="inc/css/common.min.css" />
+    <link rel="stylesheet" href="inc/css/layout.min.css" />
+    <script src="inc/js/krds.min.js"></script>
+    <script src="inc/js/script.js"></script>
+</head>
+<body>
+    <header>
+        <div>
+            <div><h1>청년농업인 영농정착원사업 평가시스템</h1></div>
+            <div class="year">2026년도</div>
+        </div>
+        <div><a href="/"><img src="images/logo_epis.svg" alt="평가관리시스템 로고" /></a></div>
+        <div class="usr_info">
+            <div class="badge usr03">관리자</div>
+            <div class="usr_menu">홍길동님, 안녕하세요!</div>
+            <div class="usr_menu">
+                <span class="material-symbols-outlined">stat_minus_1</span>
+                <div class="usr_menu_list">
+                    <ul>
+                        <li><a href="javascript:void(0)"><span class="material-symbols-outlined">person</span>정보변경</a></li>
+                        <li><a href="javascript:void(0)"><span class="material-symbols-outlined">logout</span>로그아웃</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </header>
+    <section>
+        <div class="snb_wrap">
+            <ul>
+                <li>
+                    <span class="stit">회원 관리</span>
+                    <div><span class="material-symbols-outlined">patient_list</span><a href="admn-user-list.html" class="d1">대상자 관리</a></div>
+                    <div><span class="material-symbols-outlined">manage_accounts</span><a href="admn-evaluator-list.html" class="d1">평가위원 관리</a></div>
+                </li>
+                <li>
+                    <span class="stit">평가 관리</span>
+                    <div><span class="material-symbols-outlined">task_alt</span><a href="admn-eval-qual-list.html" class="d1">정성평가 관리</a></div>
+                    <div><span class="material-symbols-outlined">person_search</span><a href="admn-eval-score-list.html" class="d1">대상자별 평가점수</a></div>
+                    <div><span class="material-symbols-outlined">edit_square</span><a href="admn-quant-eval-list.html" class="d1">정량평가 관리</a></div>
+                    <div><span class="material-symbols-outlined">fact_check</span><a href="admn-eval-total-list.html" class="d1 active">종합평가 결과</a></div>
+                </li>
+                <li>
+                    <span class="stit">서류 관리</span>
+                    <div><span class="material-symbols-outlined">app_registration</span><a href="admn-doc-list.html" class="d1">평가위원 제출서류</a></div>
+                </li>
+                <li>
+                    <span class="stit">통계</span>
+                    <div><span class="material-symbols-outlined">web</span><a href="admn-stat-summary.html" class="d1">전체 평가요약</a></div>
+                    <div><span class="material-symbols-outlined">travel_explore</span><a href="admn-stat-region.html" class="d1">지역별 통계</a></div>
+                </li>
+            </ul>
+            <div class="copyright">Copyright &copy; 2026 농림축산식품부.<br/>All Rights Reserved.</div>
+        </div>
+        
+        <div class="container">
+            <div class="ap_content full_width">
+                <div class="breadcrumb">
+                    <ul>
+                        <li>홈</li>
+                        <li>평가 관리</li>
+                        <li>종합평가 결과</li>
+                    </ul>
+                </div>
+                <div class="flex jcbetween aibottom">
+                    <h2>종합평가 결과</h2>
+                </div>
+                <div class="contents_wrap">
+                    <div class="search_wrap mb20">
+                        <div class="flex jcs alc">
+                            <div class="flex alc gap-10">
+                                <label for="filterEvalGroup" class="fw700">평가그룹</label>
+                                <select class="krds-form-select small w160" id="filterEvalGroup">
+                                    <option value="">전체</option>
+                                    <option value="EP1" selected>EP1</option>
+                                    <option value="EP2">EP2</option>
+                                    <option value="EP3">EP3</option>
+                                    <option value="EP4">EP4</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="flex jcs alc mb10">
+                        <div class="table-group">
+                            <p class="total">총 <strong>100</strong>명</p>
+                        </div>
+                        <div class="btn-group">
+                            <button type="button" class="krds-btn excel" id="btnExcelDownload">
+                                <i class="svg-icon ico-download right"></i> 엑셀 다운로드
+                            </button>
+                            <select class="krds-form-select small w100" id="pageUnit" title="목록 건수 선택">
+                                <option value="10">10개</option>
+                                <option value="20">20개</option>
+                                <option value="30">30개</option>
+                                <option value="50">50개</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="table_wrap">
+                        <div class="table-container">
+                            <div class="krds-table-wrap tbl-type03">
+                                <table class="tbl col data min-full">
+                                    <caption>종합평가 결과 목록 표 (번호, 식별번호, 평가그룹, 체크리스트 평가, 산식평가, 정성평가 평균, 정량평가, 서면총점)</caption>
+                                    <colgroup>
+                                        <col style="width: 7rem;">
+                                        <col style="width: 19rem;">
+                                        <col style="width: 12rem;">
+                                        <col style="width: 14rem;">
+                                        <col style="width: 14rem;">
+                                        <col style="width: 14rem;">
+                                        <col style="width: 14rem;">
+                                        <col style="width: 14rem;">
+                                    </colgroup>
+                                    <thead>
+                                        <tr>
+                                            <th scope="col">번호</th>
+                                            <th scope="col">식별번호</th>
+                                            <th scope="col">평가그룹</th>
+                                            <th scope="col">체크리스트 평가<br>(19)</th>
+                                            <th scope="col">산식평가<br>(33)</th>
+                                            <th scope="col">정성평가 평균<br>(23)</th>
+                                            <th scope="col">정량평가<br>(25)</th>
+                                            <th scope="col">서면총점<br>(100)</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td>1</td>
+                                            <td><a href="admn-eval-total-detail.html?id=경기-수원시-001" class="tbl_link">경기-수원시-001</a></td>
+                                            <td>EP1</td>
+                                            <td>19</td>
+                                            <td>33</td>
+                                            <td>23</td>
+                                            <td>25</td>
+                                            <td class="fw700">100</td>
+                                        </tr>
+                                        <tr>
+                                            <td>2</td>
+                                            <td><a href="admn-eval-total-detail.html?id=경기-수원시-002" class="tbl_link">경기-수원시-002</a></td>
+                                            <td>EP1</td>
+                                            <td>16</td>
+                                            <td>28</td>
+                                            <td>19.50</td>
+                                            <td>22</td>
+                                            <td class="fw700">85.5</td>
+                                        </tr>
+                                        <tr>
+                                            <td>3</td>
+                                            <td><a href="admn-eval-total-detail.html?id=경기-수원시-003" class="tbl_link">경기-수원시-003</a></td>
+                                            <td>EP1</td>
+                                            <td>17</td>
+                                            <td>30</td>
+                                            <td>20.75</td>
+                                            <td>24</td>
+                                            <td class="fw700">91.75</td>
+                                        </tr>
+                                        <tr>
+                                            <td>4</td>
+                                            <td><a href="admn-eval-total-detail.html?id=경기-수원시-004" class="tbl_link">경기-수원시-004</a></td>
+                                            <td>EP1</td>
+                                            <td>14</td>
+                                            <td>25</td>
+                                            <td>18.25</td>
+                                            <td>20</td>
+                                            <td class="fw700">77.25</td>
+                                        </tr>
+                                        <tr>
+                                            <td>5</td>
+                                            <td><a href="admn-eval-total-detail.html?id=경기-수원시-005" class="tbl_link">경기-수원시-005</a></td>
+                                            <td>EP1</td>
+                                            <td>18</td>
+                                            <td>31</td>
+                                            <td>21.50</td>
+                                            <td>23</td>
+                                            <td class="fw700">93.50</td>
+                                        </tr>
+                                        <tr>
+                                            <td>6</td>
+                                            <td><a href="admn-eval-total-detail.html?id=경기-수원시-006" class="tbl_link">경기-수원시-006</a></td>
+                                            <td>EP1</td>
+                                            <td>15</td>
+                                            <td>27</td>
+                                            <td>19.25</td>
+                                            <td>21</td>
+                                            <td class="fw700">82.25</td>
+                                        </tr>
+                                        <tr>
+                                            <td>7</td>
+                                            <td><a href="admn-eval-total-detail.html?id=경기-수원시-007" class="tbl_link">경기-수원시-007</a></td>
+                                            <td>EP1</td>
+                                            <td>13</td>
+                                            <td>24</td>
+                                            <td>17.75</td>
+                                            <td>19</td>
+                                            <td class="fw700">73.75</td>
+                                        </tr>
+                                        <tr>
+                                            <td>8</td>
+                                            <td><a href="admn-eval-total-detail.html?id=경기-수원시-008" class="tbl_link">경기-수원시-008</a></td>
+                                            <td>EP1</td>
+                                            <td>17</td>
+                                            <td>29</td>
+                                            <td>20.25</td>
+                                            <td>22</td>
+                                            <td class="fw700">88.25</td>
+                                        </tr>
+                                        <tr>
+                                            <td>9</td>
+                                            <td><a href="admn-eval-total-detail.html?id=경기-수원시-009" class="tbl_link">경기-수원시-009</a></td>
+                                            <td>EP1</td>
+                                            <td>12</td>
+                                            <td>22</td>
+                                            <td>16.50</td>
+                                            <td>18</td>
+                                            <td class="fw700">68.50</td>
+                                        </tr>
+                                        <tr>
+                                            <td>10</td>
+                                            <td><a href="admn-eval-total-detail.html?id=경기-수원시-010" class="tbl_link">경기-수원시-010</a></td>
+                                            <td>EP1</td>
+                                            <td>18</td>
+                                            <td>32</td>
+                                            <td>22.25</td>
+                                            <td>24</td>
+                                            <td class="fw700">96.25</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+
+                        <div class="pagination_wrap">
+                            <button type="button" class="page_btn start" title="첫 페이지로 이동">&laquo;</button>
+                            <button type="button" class="page_btn prev" title="이전 페이지로 이동">&lsaquo;</button>
+                            <a href="javascript:void(0)" class="active">1</a>
+                            <a href="javascript:void(0)">2</a>
+                            <a href="javascript:void(0)">3</a>
+                            <button type="button" class="page_btn next" title="다음 페이지로 이동">&rsaquo;</button>
+                            <button type="button" class="page_btn end" title="마지막 페이지로 이동">&raquo;</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+</body>
+</html>

@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>평가관리시스템 - 종합평가 결과 상세</title>
+    <link rel="preload" as="style" crossorigin="anonymous" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css" />
+    <link rel="preload" href="https://code.jquery.com/jquery-2.2.4.min.js" as="script">
+    <script src="https://code.jquery.com/jquery-2.2.4.min.js" integrity="sha256-BbhdlvQf/xTY9gja0Dq3HiwQF8LaCRTXxZKRutelT44=" crossorigin="anonymous"></script>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" />
+    <link rel="stylesheet" href="inc/css/krds.min.css" />
+    <link rel="stylesheet" href="inc/css/common.min.css" />
+    <link rel="stylesheet" href="inc/css/layout.min.css" />
+    <script src="inc/js/krds.min.js"></script>
+    <script src="inc/js/script.js"></script>
+</head>
+<body>
+    <header>
+        <div>
+            <div><h1>청년농업인 영농정착원사업 평가시스템</h1></div>
+            <div class="year">2026년도</div>
+        </div>
+        <div><a href="/"><img src="images/logo_epis.svg" alt="평가관리시스템 로고" /></a></div>
+        <div class="usr_info">
+            <div class="badge usr03">관리자</div>
+            <div class="usr_menu">홍길동님, 안녕하세요!</div>
+            <div class="usr_menu">
+                <span class="material-symbols-outlined">stat_minus_1</span>
+                <div class="usr_menu_list">
+                    <ul>
+                        <li><a href="javascript:void(0)"><span class="material-symbols-outlined">person</span>정보변경</a></li>
+                        <li><a href="javascript:void(0)"><span class="material-symbols-outlined">logout</span>로그아웃</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </header>
+    <section>
+        <div class="snb_wrap">
+            <ul>
+                <li>
+                    <span class="stit">회원 관리</span>
+                    <div><span class="material-symbols-outlined">patient_list</span><a href="admn-user-list.html" class="d1">대상자 관리</a></div>
+                    <div><span class="material-symbols-outlined">manage_accounts</span><a href="admn-evaluator-list.html" class="d1">평가위원 관리</a></div>
+                </li>
+                <li>
+                    <span class="stit">평가 관리</span>
+                    <div><span class="material-symbols-outlined">task_alt</span><a href="admn-eval-qual-list.html" class="d1">정성평가 관리</a></div>
+                    <div><span class="material-symbols-outlined">person_search</span><a href="admn-eval-score-list.html" class="d1">대상자별 평가점수</a></div>
+                    <div><span class="material-symbols-outlined">edit_square</span><a href="admn-quant-eval-list.html" class="d1">정량평가 관리</a></div>
+                    <div><span class="material-symbols-outlined">fact_check</span><a href="admn-eval-total-list.html" class="d1 active">종합평가 결과</a></div>
+                </li>
+                <li>
+                    <span class="stit">서류 관리</span>
+                    <div><span class="material-symbols-outlined">app_registration</span><a href="admn-doc-list.html" class="d1">평가위원 제출서류</a></div>
+                </li>
+                <li>
+                    <span class="stit">통계</span>
+                    <div><span class="material-symbols-outlined">web</span><a href="admn-stat-summary.html" class="d1">전체 평가요약</a></div>
+                    <div><span class="material-symbols-outlined">travel_explore</span><a href="admn-stat-region.html" class="d1">지역별 통계</a></div>
+                </li>
+            </ul>
+            <div class="copyright">Copyright &copy; 2026 농림축산식품부.<br/>All Rights Reserved.</div>
+        </div>
+        
+        <div class="container">
+            <div class="ap_content full_width">
+                <div class="breadcrumb">
+                    <ul>
+                        <li>홈</li>
+                        <li>평가 관리</li>
+                        <li>종합평가 결과</li>
+                        <li>종합평가 결과 상세</li>
+                    </ul>
+                </div>
+                <div class="flex jcbetween aibottom">
+                    <h2>종합평가 결과 상세</h2>
+                </div>
+                <div class="contents_wrap info_wrap">
+                    <!-- 1. 기초 요건 점검 -->
+                    <div class="flex jcs mb10">
+                        <p class="tit">1. 기초 요건 점검 (필수 4항목 미기재 시 부적격)</p>
+                    </div>
+                    <div class="respon-table">
+                        <div class="table-item">기초 요건 충족 여부</div>
+                        <div class="table-item merge-rest">
+                            <div class="label_list_wrap">
+                                <span class="label_status comp">충족 - 정상 평가 진행</span>
+                                <span class="label_status danger">미충족 - 미기재 N건 · 부적격(서면평가 제외)</span>
+                            </div>
+                        </div>
+                        <div class="table-item">미기재 항목</div>
+                        <div class="table-item merge-rest">
+                            <span class="txt_static">모든 기초 요건(영농형태·품목·소재지·5년차 규모) 기재 완료</span>
+                        </div>
+                    </div>
+
+                    <!-- 2. 신청자 정보 -->
+                    <div class="flex jcs mt30 mb10">
+                        <p class="tit">2. 신청자 정보</p>
+                    </div>
+                    <div class="respon-table">
+                        <div class="table-item">식별번호</div>
+                        <div class="table-item"><span class="txt_static">경기-수원시-001</span></div>
+                        <div class="table-item">신청자 유형</div>
+                        <div class="table-item"><span class="txt_static">창업농 1년차</span></div>
+
+                        <div class="table-item">영농형태</div>
+                        <div class="table-item"><span class="txt_static">원예(채소·과수·화훼)</span></div>
+                        <div class="table-item">주품목 · 품종</div>
+                        <div class="table-item"><span class="txt_static">토마토 / 베타(완숙토마토)</span></div>
+                    </div>
+
+                    <!-- 3. 1차 서면평가 구분별 집계 -->
+                    <div class="flex jcs mt30 mb10">
+                        <p class="tit">3. 1차 서면평가 구분별 집계 (100점 · 최종 점수의 70%)</p>
+                    </div>
+                    <div class="table_wrap">
+                        <div class="table-container">
+                            <div class="krds-table-wrap tbl-type03">
+                                <table class="tbl col data min-full">
+                                    <caption>1차 서면평가 구분별 집계 표 (평가 구분, 만점, 점수, 달성률, 산출 시트 · 반영)</caption>
+                                    <colgroup>
+                                        <col style="width: 26rem;">
+                                        <col style="width: 12rem;">
+                                        <col style="width: 12rem;">
+                                        <col style="width: 14rem;">
+                                        <col>
+                                    </colgroup>
+                                    <thead>
+                                        <tr>
+                                            <th scope="col">평가 구분</th>
+                                            <th scope="col">만점</th>
+                                            <th scope="col">점수</th>
+                                            <th scope="col">달성률</th>
+                                            <th scope="col">산출 시트 · 반영</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td class="tlt">정량평가 (자격 · 교육 · 경력)</td>
+                                            <td>25</td>
+                                            <td>21</td>
+                                            <td>84.0%</td>
+                                            <td class="tlt">증빙 기반 별도 산정 - 직접 입력 (0~25점)</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="tlt">체크리스트평가</td>
+                                            <td>19</td>
+                                            <td>19</td>
+                                            <td>100.0%</td>
+                                            <td class="tlt">Ⅷ-1 체크리스트평가 (자동)</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="tlt">정성평가</td>
+                                            <td>23</td>
+                                            <td>19</td>
+                                            <td>82.6%</td>
+                                            <td class="tlt">Ⅷ-3 정성평가 (위원 입력)</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="tlt">산식평가 - 서면 확정</td>
+                                            <td>15</td>
+                                            <td>14</td>
+                                            <td>93.3%</td>
+                                            <td class="tlt">Ⅷ-2 [5-①]·[5-②]·[7-①]·[8-②] (자동)</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="tlt">산식평가 - 검증 문항</td>
+                                            <td>18</td>
+                                            <td>18</td>
+                                            <td>100.0%</td>
+                                            <td class="tlt">Ⅷ-2 [8-①]·[9-①]·[9-②] · 소명 결과 반영</td>
+                                        </tr>
+                                        <tr class="total_row">
+                                            <td class="tlt">1차 서면평가 합계</td>
+                                            <td>100</td>
+                                            <td>91</td>
+                                            <td>91.0%</td>
+                                            <td class="tlt">
+                                                <div class="label_list_wrap">
+                                                    <span class="label_status comp">1차 서면평가 점수 확정</span>
+                                                    <span class="label_status warn">정량평가 점수 입력 필요 · 잠정</span>
+                                                    <span class="label_status warn">검증 문항 소명 결과 입력 전 · 잠정</span>
+                                                    <span class="label_status danger">기초 요건 미충족 - 부적격</span>
+                                                    <span class="label_status danger">면접 대상 아님 · 검증 미실시</span>
+                                                </div>
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 4. 영농계획서 평가 KSF별 집계 -->
+                    <div class="flex jcs mt30 mb10">
+                        <p class="tit">4. 영농계획서 평가 KSF별 집계 (75점 · 산출 점수 기준)</p>
+                    </div>
+                    <div class="table_wrap">
+                        <div class="table-container">
+                            <div class="krds-table-wrap tbl-type03">
+                                <table class="tbl col data min-full">
+                                    <caption>영농계획서 평가 KSF별 집계 표 (평가 요소, 만점, 점수, 달성률, 구성)</caption>
+                                    <colgroup>
+                                        <col style="width: 26rem;">
+                                        <col style="width: 12rem;">
+                                        <col style="width: 12rem;">
+                                        <col style="width: 14rem;">
+                                        <col>
+                                    </colgroup>
+                                    <thead>
+                                        <tr>
+                                            <th scope="col">평가 요소 (KSF)</th>
+                                            <th scope="col">만점</th>
+                                            <th scope="col">점수</th>
+                                            <th scope="col">달성률</th>
+                                            <th scope="col">구성</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td class="tlt">KSF1 영농 진입 준비도</td>
+                                            <td>20</td>
+                                            <td>18</td>
+                                            <td>90.0%</td>
+                                            <td class="tlt">체크 6 + 정성 14</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="tlt">KSF2 영농 계획의 합리성</td>
+                                            <td>25</td>
+                                            <td>22</td>
+                                            <td>88.0%</td>
+                                            <td class="tlt">체크 8 + 산식 8 + 정성 9</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="tlt">KSF3 자금 조달·상환 건전성</td>
+                                            <td>18</td>
+                                            <td>18</td>
+                                            <td>100.0%</td>
+                                            <td class="tlt">체크 5 + 산식 13</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="tlt">KSF4 정착 가능성</td>
+                                            <td>12</td>
+                                            <td>12</td>
+                                            <td>100.0%</td>
+                                            <td class="tlt">산식 12</td>
+                                        </tr>
+                                        <tr class="total_row">
+                                            <td class="tlt">합계 (KSF1~4)</td>
+                                            <td>75</td>
+                                            <td>70</td>
+                                            <td>93.3%</td>
+                                            <td class="tlt">
+                                                <div class="label_list_wrap">
+                                                    <span class="label_status comp">구분별 집계와 일치</span>
+                                                    <span class="label_status danger">집계 불일치 - 확인 필요</span>
+                                                </div>
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 5. 면접 대상 선정 -->
+                    <div class="flex jcs mt30 mb10">
+                        <p class="tit">5. 면접 대상 선정 (검증 문항 18점 제외 · 82점 기준 60% 이상)</p>
+                    </div>
+                    <div class="table_wrap">
+                        <div class="table-container">
+                            <div class="krds-table-wrap tbl-type03">
+                                <table class="tbl col data min-full">
+                                    <caption>면접 대상 선정 표 (구분, 만점·기준, 점수, 비율, 산정 방법)</caption>
+                                    <colgroup>
+                                        <col style="width: 26rem;">
+                                        <col style="width: 12rem;">
+                                        <col style="width: 12rem;">
+                                        <col style="width: 14rem;">
+                                        <col>
+                                    </colgroup>
+                                    <thead>
+                                        <tr>
+                                            <th scope="col">구분</th>
+                                            <th scope="col">만점·기준</th>
+                                            <th scope="col">점수</th>
+                                            <th scope="col">비율</th>
+                                            <th scope="col">산정 방법</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td class="tlt">면접 대상 선정 점수</td>
+                                            <td>82</td>
+                                            <td>73</td>
+                                            <td>89.0%</td>
+                                            <td class="tlt">정량 + 체크리스트 + 정성 + 산식(서면 확정)</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="tlt">면접 대상 기준 점수</td>
+                                            <td>60%</td>
+                                            <td>49.2</td>
+                                            <td>-</td>
+                                            <td class="tlt">82점 × 60% = 49.2점 이상이면 면접 대상</td>
+                                        </tr>
+                                        <tr class="total_row">
+                                            <td class="tlt">면접 대상 여부</td>
+                                            <td colspan="4" class="tlt">
+                                                <div class="label_list_wrap">
+                                                    <span class="label_status comp">면접 대상 (선정 점수 73.0점 ≥ 기준 49.2점)</span>
+                                                    <span class="label_status danger">면접 대상 아님 (선정 점수 45.0점 &lt; 기준 49.2점)</span>
+                                                    <span class="label_status warn">정량평가 점수 입력 후 산정</span>
+                                                    <span class="label_status danger">부적격 (서면평가 제외)</span>
+                                                </div>
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 6. 검증 문항 반영 -->
+                    <div class="flex jcs mt30 mb10">
+                        <p class="tit">6. 검증 문항 반영 (면접 공통 질문 1개 · 소명 결과 반영)</p>
+                    </div>
+                    <div class="table_wrap">
+                        <div class="table-container">
+                            <div class="krds-table-wrap tbl-type03">
+                                <table class="tbl col data min-full">
+                                    <caption>검증 문항 반영 표 (검증 문항, 검증 구분, 배점, 산출 점수, 반영 점수, 소명 결과)</caption>
+                                    <colgroup>
+                                        <col style="width: 26rem;">
+                                        <col style="width: 14rem;">
+                                        <col style="width: 12rem;">
+                                        <col style="width: 12rem;">
+                                        <col style="width: 12rem;">
+                                        <col>
+                                    </colgroup>
+                                    <thead>
+                                        <tr>
+                                            <th scope="col">검증 문항</th>
+                                            <th scope="col">검증 구분</th>
+                                            <th scope="col">배점</th>
+                                            <th scope="col">산출 점수</th>
+                                            <th scope="col">반영 점수</th>
+                                            <th scope="col">소명 결과 (Ⅹ 면접검증카드)</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td class="tlt">[8-①] 상환 부담률</td>
+                                            <td><span class="label_status comp">검증 불요</span></td>
+                                            <td>6</td>
+                                            <td>6</td>
+                                            <td>6</td>
+                                            <td>-</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="tlt">[9-①] 농업소득 성장률</td>
+                                            <td><span class="label_status warn">검증 필요</span></td>
+                                            <td>5</td>
+                                            <td>5</td>
+                                            <td>5</td>
+                                            <td>소명</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="tlt">[9-②] 농업 자립도</td>
+                                            <td><span class="label_status warn">검증 필요</span></td>
+                                            <td>7</td>
+                                            <td>7</td>
+                                            <td>7</td>
+                                            <td>소명</td>
+                                        </tr>
+                                        <tr class="total_row">
+                                            <td class="tlt">합계</td>
+                                            <td>-</td>
+                                            <td>18</td>
+                                            <td>18</td>
+                                            <td>18</td>
+                                            <td class="tlt">
+                                                <div class="label_list_wrap">
+                                                    <span class="label_status comp">소명 결과 반영 완료</span>
+                                                    <span class="label_status info">검증 필요 항목 없음 - 산출 점수 확정</span>
+                                                    <span class="label_status warn">소명 결과 입력 전 - 잠정 반영</span>
+                                                    <span class="label_status danger">면접 대상 아님 - 검증 미실시</span>
+                                                    <span class="label_status danger">부적격 - 반영 대상 아님</span>
+                                                </div>
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 7. 최종 점수 산정 -->
+                    <div class="flex jcs mt30 mb10">
+                        <p class="tit">7. 최종 점수 산정 (1차 서면평가 70% + 2차 면접평가 30%)</p>
+                    </div>
+                    <div class="table_wrap">
+                        <div class="table-container">
+                            <div class="krds-table-wrap tbl-type03">
+                                <table class="tbl col data min-full">
+                                    <caption>최종 점수 산정 표 (평가 단계, 만점, 점수, 반영 비율, 반영 점수)</caption>
+                                    <colgroup>
+                                        <col style="width: 30rem;">
+                                        <col style="width: 14rem;">
+                                        <col style="width: 14rem;">
+                                        <col style="width: 14rem;">
+                                        <col>
+                                    </colgroup>
+                                    <thead>
+                                        <tr>
+                                            <th scope="col">평가 단계</th>
+                                            <th scope="col">만점</th>
+                                            <th scope="col">점수</th>
+                                            <th scope="col">반영 비율</th>
+                                            <th scope="col">반영 점수</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td class="tlt">1차 서면평가</td>
+                                            <td>100</td>
+                                            <td>91</td>
+                                            <td>70%</td>
+                                            <td>63.7</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="tlt">2차 면접평가 (면접평가 결과 입력)</td>
+                                            <td>100</td>
+                                            <td>80</td>
+                                            <td>30%</td>
+                                            <td>24.0</td>
+                                        </tr>
+                                        <tr class="total_row">
+                                            <td class="tlt">최종 점수</td>
+                                            <td>100</td>
+                                            <td>-</td>
+                                            <td>100%</td>
+                                            <td>87.7</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="tlt fw700">산정 상태</td>
+                                            <td colspan="4" class="tlt">
+                                                <div class="label_list_wrap">
+                                                    <span class="label_status info">최종 점수 확정 (1차 × 70% + 2차 × 30%)</span>
+                                                    <span class="label_status warn">정량평가 점수 입력 후 산정</span>
+                                                    <span class="label_status warn">2차 면접평가 점수 입력 후 산정</span>
+                                                    <span class="label_status warn">검증 문항 소명 결과 입력 전 - 잠정 최종 점수</span>
+                                                    <span class="label_status danger">기초 요건 미충족 - 부적격(서면평가 제외)</span>
+                                                    <span class="label_status danger">면접 대상 아님 - 최종 점수 산정 대상 아님</span>
+                                                </div>
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="eval_total_note">
+                        <p>※ 1차 서면평가 100점 = 정량 25 + 체크리스트 19 + 정성 23 + 산식 33(서면 확정 15 + 검증 문항 18)이며, 정량평가와 2차 면접평가 점수는 별도 산정 결과를 직접 입력합니다.</p>
+                        <p>※ 면접 대상은 검증 문항 18점을 제외한 82점 기준 60%(49.2점) 이상이며, 검증 문항 점수는 면접 소명 결과를 반영하여 1차 서면평가 점수에 포함합니다.</p>
+                    </div>
+
+                    <div class="btn-group jcc mt30">
+                        <button type="button" class="krds-btn nomal" id="btnList" onclick="location.href='admn-eval-total-list.html'">목록</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+</body>
+</html>

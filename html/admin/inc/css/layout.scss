@@ -6,6 +6,7 @@ html, body {
     height: 100%;
     margin: 0;
     padding: 0;
+    overflow: hidden;
     color: var(--color-text);
     background-color: var(--color-background);
 }
@@ -319,18 +320,27 @@ header {
 // 메인 레이아웃 (SNB + Container)
 // ==========================================
 section {
-    position: relative;
+    position: fixed;
     top: 60px;
+    left: 0;
+    right: 0;
+    bottom: 0;
     display: flex;
     width: 100%;
-    height: calc(100% - 60px);
+    height: calc(100vh - 60px);
+    overflow: hidden;
 
     .snb_wrap {
+        position: relative;
         background-color: var(--color-primary);
         color: var(--color-white);
         width: var(--width-snb);
-        padding: 20px;
+        height: 100%;
+        padding: 20px 20px 80px;
         flex-shrink: 0;
+        overflow-y: auto;
+        box-sizing: border-box;
+        @include scrollbar();
 
         ul li {
             .stit {
@@ -371,13 +381,13 @@ section {
         }
 
         .copyright {
-            position: absolute;
+            position: fixed;
             bottom: 0;
             left: 0;
             font-size: 1.1rem;
             background-color: rgba(0, 0, 0, 0.25);
             padding: 16px 20px;
-            width: 240px;
+            width: var(--width-snb);
             line-height: 1.6;
             box-sizing: border-box;
         }
@@ -385,13 +395,17 @@ section {
 
     .container {
         flex: 1;
-        overflow: auto;
+        height: 100%;
+        overflow-y: auto;
+        overflow-x: hidden;
         padding: 24px;
+        box-sizing: border-box;
         @include scrollbar();
 
         .ap_content {
             width: 100%;
             margin: 0 auto;
+            padding-bottom: 40px;
 
             &.full_width {
                 width: 100%;
@@ -1339,5 +1353,40 @@ td .txt_diff {
         border-color: #a9bcd5;
         cursor: not-allowed;
         opacity: 1;
+    }
+}
+// ==========================================
+// 종합평가 결과 상세
+// ==========================================
+.krds-table-wrap.tbl-type03 {
+    table.tbl.data {
+        tbody tr.total_row td {
+            background-color: #f4f7fb;
+            font-weight: 700;
+            color: #111;
+            border-top: 1px solid #cfd6e0;
+            border-bottom: 1px solid #cfd6e0;
+        }
+    }
+}
+
+.label_list_wrap {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+}
+
+.eval_total_note {
+    margin-top: 24px;
+    padding: 16px 20px;
+    background-color: #f8fafc;
+    border: 1px solid var(--color-border);
+    border-radius: 6px;
+
+    p {
+        font-size: 1.35rem;
+        line-height: 1.7;
+        color: #495057;
     }
 }

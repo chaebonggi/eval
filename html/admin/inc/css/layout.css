@@ -4,6 +4,7 @@ html, body {
   height: 100%;
   margin: 0;
   padding: 0;
+  overflow: hidden;
   color: var(--color-text);
   background-color: var(--color-background);
 }
@@ -372,18 +373,37 @@ header > div:nth-child(3) div.usr_menu .usr_menu_list ul li:last-child {
 }
 
 section {
-  position: relative;
+  position: fixed;
   top: 60px;
+  left: 0;
+  right: 0;
+  bottom: 0;
   display: flex;
   width: 100%;
-  height: calc(100% - 60px);
+  height: calc(100vh - 60px);
+  overflow: hidden;
 }
 section .snb_wrap {
+  position: relative;
   background-color: var(--color-primary);
   color: var(--color-white);
   width: var(--width-snb);
-  padding: 20px;
+  height: 100%;
+  padding: 20px 20px 80px;
   flex-shrink: 0;
+  overflow-y: auto;
+  box-sizing: border-box;
+}
+section .snb_wrap::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+section .snb_wrap::-webkit-scrollbar-thumb {
+  background-color: var(--color-gray);
+  border-radius: 3px;
+}
+section .snb_wrap::-webkit-scrollbar-track {
+  background-color: transparent;
 }
 section .snb_wrap ul li .stit {
   display: block;
@@ -416,20 +436,23 @@ section .snb_wrap ul li + li {
   margin-top: 20px;
 }
 section .snb_wrap .copyright {
-  position: absolute;
+  position: fixed;
   bottom: 0;
   left: 0;
   font-size: 1.1rem;
   background-color: rgba(0, 0, 0, 0.25);
   padding: 16px 20px;
-  width: 240px;
+  width: var(--width-snb);
   line-height: 1.6;
   box-sizing: border-box;
 }
 section .container {
   flex: 1;
-  overflow: auto;
+  height: 100%;
+  overflow-y: auto;
+  overflow-x: hidden;
   padding: 24px;
+  box-sizing: border-box;
 }
 section .container::-webkit-scrollbar {
   width: 6px;
@@ -445,6 +468,7 @@ section .container::-webkit-scrollbar-track {
 section .container .ap_content {
   width: 100%;
   margin: 0 auto;
+  padding-bottom: 40px;
 }
 section .container .ap_content.full_width {
   width: 100%;
@@ -1277,4 +1301,32 @@ td .txt_diff {
   border-color: #a9bcd5;
   cursor: not-allowed;
   opacity: 1;
+}
+
+.krds-table-wrap.tbl-type03 table.tbl.data tbody tr.total_row td {
+  background-color: #f4f7fb;
+  font-weight: 700;
+  color: #111;
+  border-top: 1px solid #cfd6e0;
+  border-bottom: 1px solid #cfd6e0;
+}
+
+.label_list_wrap {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.eval_total_note {
+  margin-top: 24px;
+  padding: 16px 20px;
+  background-color: #f8fafc;
+  border: 1px solid var(--color-border);
+  border-radius: 6px;
+}
+.eval_total_note p {
+  font-size: 1.35rem;
+  line-height: 1.7;
+  color: #495057;
 }
