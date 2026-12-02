@@ -44,17 +44,16 @@
                     <span class="stit">영농계획서 작성(6단계)</span>
                     <div>
                         <div class="ring">
-                            <div id="step1" class="svg-ring-container" data-total="6" data-current="6" data-step="1"></div><a href="javascript:void(0)" class="d1">신청자 기본정보</a>
+                            <div id="step1" class="svg-ring-container" data-total="5" data-current="5" data-step="1"></div><a href="javascript:void(0)" class="d1">신청자 기본정보</a>
                         </div>
                     </div>
                     <div class="ring_cnt on">
                         <ul>
-                            <li class="comp"><a href="#step0101">인적사항</a></li>
-                            <li class="comp"><a href="#step0102">신청자 유형 및 영농경력</a></li>
-                            <li class="comp"><a href="#step0103">가구 구성</a></li>
-                            <li class="comp"><a href="#step0104">영농 품목 정보</a></li>
-                            <li class="comp"><a href="#step0105">영농 규모</a></li>
-                            <li class="comp"><a href="#step0106">5년차 목표 규모 시설&middot;노동력 운영 계획</a></li>
+                            <li class="comp"><a href="#step0101">신청자 유형 및 영농경력</a></li>
+                            <li class="comp"><a href="#step0102">가구 구성</a></li>
+                            <li class="comp"><a href="#step0103">영농 품목 정보</a></li>
+                            <li class="comp"><a href="#step0104">영농 규모</a></li>
+                            <li class="comp"><a href="#step0105">5년차 목표 규모 시설&middot;노동력 운영 계획</a></li>
                         </ul>
                     </div>
                     <div>
@@ -135,62 +134,17 @@
                     <ul>
                         <li>홈</li>
                         <li>영농계획서 작성(6단계)</li>
-                        <li>신청자 기본정보</li>
+                        <li>01.신청자 기본정보</li>
                     </ul>
                 </div>
                 <div class="flex jcbetween aibottom">
-                    <h2>신청자 기본정보</h2>
+                    <h2>01.신청자 기본정보</h2>
                     <div>
                         <span class="required">*</span> 필수
                     </div>
                 </div>
                 <div class="contents_wrap">
-                    <h3 id="step0101"><span>01</span>인적사항</h3>
-                    <div class="response_table">
-                        <div class="colspan2">
-                            <label for="name">성명</label>
-                            <input type="text" id="name" value="홍길동" readonly />
-                        </div>
-                        <div class="colspan2">
-                            <label for="birth">생년월일</label>
-                            <input type="date" id="birth" value="1980-01-01" />
-                        </div>
-                        <div class="colspan2">
-                            <label for="tel">전화번호</label>
-                            <input type="text" id="tel" value="" placeholder="예: 010-1234-5678 (하이픈(-)을 포함하여 입력해주세요.)" />
-                        </div>
-                        <div class="colspan2">
-                            <label for="email">이메일</label>
-                            <input type="text" id="email" value="" placeholder="예: hong@example.com" />
-                        </div>
-                        <div class="colspan2">
-                            <label for="edu">최종학력</label>
-                            <select id="edu">
-                                <option value="">최종학력을 선택하세요.</option>
-                                <option value="1">중졸</option>
-                                <option value="2">고졸</option>
-                                <option value="3">전문대졸</option>
-                                <option value="4">대졸</option>
-                                <option value="5">대학원(석사)</option>
-                                <option value="6">대학원(박사)</option>
-                            </select>
-                        </div>
-                        <div class="colspan2">
-                            <label for="edu_agri">농업계 학력 여부</label>
-                            <div class="radio_group">
-                                <input type="radio" id="edu_agri_yes" name="edu_agri" value="yes" />
-                                <label for="edu_agri_yes" class="fit">해당</label>
-                                <input type="radio" id="edu_agri_no" name="edu_agri" value="no" />
-                                <label for="edu_agri_no" class="fit">비해당</label>
-                            </div>
-                        </div>
-                        <div class="colspan4">
-                            <label for="addr">주소(시&middot;군&middot;구까지)</label>
-                            <input type="text" id="addr" value="" placeholder="예: 경상북도 ㅇㅇ군 ㅇㅇ면 ㅇㅇ리" />
-                            <span class="info">※ 주소는 개인정보 보호를 위해 상세 주소는 받지 않습니다. 시&middot;군&middot;구(필요시 읍&middot;면&middot;동)까지만 입력해주세요.</span>
-                        </div>
-                    </div>
-                    <h3 id="step0102" class="gap_top"><span>02</span>신청자 유형 및 영농경력</h3>
+                    <h3 id="step0101"><span>01</span>신청자 유형 및 영농경력</h3>
                     <div class="response_table">
                         <div class="colspan2">
                             <label for="kind">신청자 유형</label>
@@ -212,7 +166,7 @@
                             </div>
                         </div>
                     </div>
-                    <h3 id="step0103" class="gap_top"><span>03</span>가구 구성</h3>
+                    <h3 id="step0102" class="gap_top"><span>02</span>가구 구성</h3>
                     <div class="response_table">
                         <div class="colspan4">
                             <label for="family">가구 구성원 수(본인 포함) <span class="required">*</span></label>
@@ -234,7 +188,7 @@
                             </div>
                         </div>
                     </div>
-                    <h3 id="step0104" class="gap_top"><span>04</span>영농 품목 정보</h3>
+                    <h3 id="step0103" class="gap_top"><span>03</span>영농 품목 정보</h3>
                     <div class="response_table">
                         <div class="colspan2">
                             <div class="flex jcbetween">
@@ -375,7 +329,7 @@
                             </div>
                         </div>
                     </div>
-                    <h3 id="step0105" class="gap_top"><span>05</span>현재 영농 규모<span class="desc">(신청 시점 &middot; 본인 명의 소유&middot;임차 기준 &middot; 재배면적은 주&middot;부품목 합산 총면적, 평 단위 / 1평 = 3.3m<sup>2</sup>)</span></h3>
+                    <h3 id="step0104" class="gap_top"><span>04</span>현재 영농 규모<span class="desc">(신청 시점 &middot; 본인 명의 소유&middot;임차 기준 &middot; 재배면적은 주&middot;부품목 합산 총면적, 평 단위 / 1평 = 3.3m<sup>2</sup>)</span></h3>
                     <div class="response_table">
                         <div class="colspan4 gap_minus">
                             <div class="guide">
@@ -602,7 +556,7 @@
                             </div>
                         </div>
                     </div>
-                    <h3 id="step0106" class="gap_top"><span>06</span>5년차 목표 규모 시설&middot;노동력 운영 계획 (5년차 = 선정 연도부터 5년째 &middot; 6. 5개년 종합표 5년차 규모 기준)</h3>
+                    <h3 id="step0105" class="gap_top"><span>05</span>5년차 목표 규모 시설&middot;노동력 운영 계획 (5년차 = 선정 연도부터 5년째 &middot; 6. 5개년 종합표 5년차 규모 기준)</h3>
                     <div class="response_table">
                         <div class="colspan4">
                             <div class="tbl_wrap">
