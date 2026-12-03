@@ -145,13 +145,13 @@ $(function() {
 
   $('table input[type="number"], .bg_load input, input.bg_load, .bg_load span').each(function() {
     var $this = $(this);
-    if ($this.is('input')) {
+    if ($this.is('input') && $this.attr('type') !== 'hidden') {
       $this.attr('type', 'text').attr('data-num', 'Y');
       var val = $this.val();
       if (val && !isNaN(val.toString().replace(/,/g, '')) && val.toString().indexOf('%') === -1) {
         $this.val(formatNumber(val));
       }
-    } else {
+    } else if (!$this.is('input')) {
       var txt = $this.text().trim();
       if (txt && !isNaN(txt.replace(/,/g, '')) && txt.indexOf('%') === -1) {
         $this.text(formatNumber(txt));
