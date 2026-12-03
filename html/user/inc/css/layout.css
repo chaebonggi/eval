@@ -1471,7 +1471,7 @@ section .snb_wrap.exam_snb + .container .split-wrapper {
 .highlight-target {
   animation: scoreHighlight 2s ease-out;
   outline: 2px solid var(--color-danger);
-  outline-offset: 4px;
+  outline-offset: 3px;
   border-radius: 4px !important;
 }
 

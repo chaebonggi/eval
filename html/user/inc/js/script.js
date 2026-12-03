@@ -18,27 +18,26 @@ $(document).ready(function() {
     }
   });
 
-  $('.list_wrap li').click(function(){
+  $('.list_wrap li').click(function() {
     $('.list_wrap li').removeClass('current');
     $(this).addClass('current');
   });
 
-  $('.modal_close').click(function(){
+  $('.modal_close').click(function() {
     $('.modal_wrap').hide();
   });
 
-  $('.btn.score_guide').click(function(){
+  $('.btn.score_guide').click(function() {
     $('#score_guide').show();
   });
 
-  $('.score_check').click(function(){
+  $('.score_check').click(function() {
     const $guide = $(this).next('.score_check_guide');
     $guide.stop().slideToggle(200);
   });
 
-  $(document).on('change', '.marking input[type="radio"]', function () {
+  $(document).on('change', '.marking input[type="radio"]', function() {
     const $this = $(this);
-    const radioName = $this.attr('name');
     const selectedVal = $this.val();
 
     const $amount = $this.closest('.mark_wrap').find('.marking_amount');
@@ -49,12 +48,12 @@ $(document).ready(function() {
     }
   });
 
-  $('.marking input[type="radio"]:checked').each(function () {
+  $('.marking input[type="radio"]:checked').each(function() {
     const $this = $(this);
     $this.next('label').addClass('active');
 
     const selectedVal = $this.val();
-    if ($selectedVal !== undefined) {
+    if (selectedVal !== undefined) {
       $this.closest('.mark_wrap').find('.marking_amount').text(parseFloat(selectedVal).toFixed(1));
     }
   });
@@ -105,7 +104,7 @@ $(document).ready(function() {
 
   $('.svg-ring-container').each(function() {
     renderProgressRing($(this));
-  });   
+  });
 });
 
 $(function() {
@@ -232,7 +231,7 @@ $(function() {
 
   let isDragging = false;
 
-  $resizer.on('mousedown', function(e) {
+  $resizer.on('mousedown', function() {
     isDragging = true;
     $resizer.addClass('is-dragging');
     $('body').addClass('resizing');
@@ -260,35 +259,12 @@ $(function() {
   });
 });
 
-$(function () {
-  // $(document).on('click', '[data-score-target]', function () {
-  //   const targetKey = $(this).data('score-target');
-  //   if (!targetKey) return;
-
-  //   const $target = $(`[data-score="${targetKey}"]`);
-
-  //   if ($target.length > 0) {
-  //     $target[0].scrollIntoView({
-  //       behavior: 'smooth',
-  //       block: 'center'
-  //     });
-
-  //     $target.removeClass('highlight-target');
-  //     void $target[0].offsetWidth;
-  //     $target.addClass('highlight-target');
-
-  //     setTimeout(function () {
-  //       $target.removeClass('highlight-target');
-  //     }, 3000);
-  //   } else {
-  //     console.warn(`[data-score="${targetKey}"] 요소를 찾을 수 없습니다.`);
-  //   }
-  // });
-  $(document).on('click', '[data-score-target]', function () {
+$(function() {
+  $(document).on('click', '[data-score-target]', function() {
     const targetKey = $(this).data('score-target');
     if (!targetKey) return;
 
-    const $target = $(`[data-score="${targetKey}"]`);
+    const $target = $(`[data-score~="${targetKey}"]`);
 
     if ($target.length > 0) {
       $target[0].scrollIntoView({
@@ -300,7 +276,7 @@ $(function () {
       void $target[0].offsetWidth;
       $target.addClass('highlight-target');
 
-      setTimeout(function () {
+      setTimeout(function() {
         $target.removeClass('highlight-target');
       }, 3000);
     } else {
@@ -308,21 +284,20 @@ $(function () {
     }
   });
 
-  $(document).on('click', '[data-score-pin-target]', function () {
+  $(document).on('click', '[data-score-pin-target]', function() {
     const targetKey = $(this).data('score-pin-target');
     if (!targetKey) return;
 
-    // 이전에 고정된 타겟 클래스 제거
     $('[data-score-pin]').removeClass('highlight-target');
 
-    const $target = $(`[data-score-pin="${targetKey}"]`);
+    const $target = $(`[data-score-pin~="${targetKey}"]`);
 
     if ($target.length > 0) {
       $target[0].scrollIntoView({
         behavior: 'smooth',
         block: 'center'
       });
-      
+
       void $target[0].offsetWidth;
       $target.addClass('highlight-target');
     } else {
@@ -405,6 +380,7 @@ $(function () {
   }
 
   focusFromSelfCheck();
+
   // 아코디언 토글
   $(document).on('click', '.info_acc_header', function() {
     const $header = $(this);
