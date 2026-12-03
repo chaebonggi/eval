@@ -856,6 +856,19 @@ section .container .ap_content .contents_wrap .response_table select option {
 section .container .ap_content .contents_wrap .response_table .tbl_wrap {
   border: 1px solid var(--color-border);
   border-radius: 8px;
+  overflow: hidden;
+  overflow-x: auto;
+}
+section .container .ap_content .contents_wrap .response_table .tbl_wrap::-webkit-scrollbar {
+  width: 4px;
+  height: 8px;
+}
+section .container .ap_content .contents_wrap .response_table .tbl_wrap::-webkit-scrollbar-thumb {
+  background-color: var(--color-gray);
+  border-radius: 3px;
+}
+section .container .ap_content .contents_wrap .response_table .tbl_wrap::-webkit-scrollbar-track {
+  background-color: transparent;
 }
 section .container .ap_content .contents_wrap .response_table .tbl_wrap .table_scroll {
   width: 100%;
