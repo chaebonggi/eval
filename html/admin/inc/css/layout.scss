@@ -1390,3 +1390,33 @@ td .txt_diff {
         color: #495057;
     }
 }
+// ==========================================
+// 테이블 내부 다운로드 버튼
+// ==========================================
+.btn_tbl_down {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    height: 28px;
+    padding: 0 10px;
+    font-size: 1.2rem;
+    font-weight: 600;
+    color: var(--color-primary);
+    background-color: var(--color-lightblue);
+    border: 1px solid var(--color-lightblue2);
+    border-radius: 4px;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: background-color 0.15s;
+
+    .svg-icon {
+        width: 1.3rem;
+        height: 1.3rem;
+        background-color: var(--color-primary);
+    }
+
+    &:hover {
+        background-color: #d2e4ff;
+    }
+}

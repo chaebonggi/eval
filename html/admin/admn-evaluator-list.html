@@ -47,6 +47,8 @@
                     <span class="stit">평가 관리</span>
                     <div><span class="material-symbols-outlined">task_alt</span><a href="admn-eval-qual-list.html" class="d1">정성평가 관리</a></div>
                     <div><span class="material-symbols-outlined">person_search</span><a href="admn-eval-score-list.html" class="d1">대상자별 평가점수</a></div>
+                    <div><span class="material-symbols-outlined">edit_square</span><a href="admn-quant-eval-list.html" class="d1">정량평가 관리</a></div>
+                    <div><span class="material-symbols-outlined">fact_check</span><a href="admn-eval-total-list.html" class="d1">종합평가 결과</a></div>
                 </li>
                 <li>
                     <span class="stit">서류 관리</span>
@@ -98,12 +100,14 @@
                         <div class="table-container">
                             <div class="krds-table-wrap tbl-type03">
                                 <table class="tbl col data min-full">
-                                    <caption>평가위원 목록 표 (번호, 평가그룹명, 평가위원, 아이디)</caption>
+                                    <caption>평가위원 목록 표 (번호, 평가그룹명, 평가위원, 아이디, 서류제출, 첨부파일)</caption>
                                     <colgroup>
-                                        <col style="width: 10rem;">
-                                        <col style="width: 25rem;">
-                                        <col style="width: 25rem;">
-                                        <col style="width: 25rem;">
+                                        <col style="width: 8rem;">
+                                        <col style="width: 18rem;">
+                                        <col style="width: 18rem;">
+                                        <col style="width: 18rem;">
+                                        <col style="width: 12rem;">
+                                        <col style="width: 16rem;">
                                     </colgroup>
                                     <thead>
                                         <tr>
@@ -111,6 +115,8 @@
                                             <th scope="col">평가그룹명</th>
                                             <th scope="col">평가위원</th>
                                             <th scope="col">아이디</th>
+                                            <th scope="col">서류제출</th>
+                                            <th scope="col">첨부파일</th>
                                         </tr>
                                     </thead>
                                     <tbody>
@@ -119,60 +125,104 @@
                                             <td>EP1</td>
                                             <td><a href="admn-evaluator-detail.html?id=ev001" class="tbl_link">지현식</a></td>
                                             <td>ev001</td>
+                                            <td>Y</td>
+                                            <td>
+                                                <button type="button" class="btn_tbl_down" data-file="지현식_제출서류.zip" title="지현식 제출서류 다운로드">
+                                                    <i class="svg-icon ico-download"></i> 다운로드
+                                                </button>
+                                            </td>
                                         </tr>
                                         <tr>
                                             <td>2</td>
                                             <td>EP1</td>
                                             <td><a href="admn-evaluator-detail.html?id=ev002" class="tbl_link">이정은</a></td>
                                             <td>ev002</td>
+                                            <td>Y</td>
+                                            <td>
+                                                <button type="button" class="btn_tbl_down" data-file="이정은_제출서류.zip" title="이정은 제출서류 다운로드">
+                                                    <i class="svg-icon ico-download"></i> 다운로드
+                                                </button>
+                                            </td>
                                         </tr>
                                         <tr>
                                             <td>3</td>
                                             <td>EP1</td>
                                             <td><a href="admn-evaluator-detail.html?id=ev003" class="tbl_link">이순신</a></td>
                                             <td>ev003</td>
+                                            <td>N</td>
+                                            <td>-</td>
                                         </tr>
                                         <tr>
                                             <td>4</td>
                                             <td>EP1</td>
                                             <td><a href="admn-evaluator-detail.html?id=ev004" class="tbl_link">김민수</a></td>
                                             <td>ev004</td>
+                                            <td>Y</td>
+                                            <td>
+                                                <button type="button" class="btn_tbl_down" data-file="김민수_제출서류.zip" title="김민수 제출서류 다운로드">
+                                                    <i class="svg-icon ico-download"></i> 다운로드
+                                                </button>
+                                            </td>
                                         </tr>
                                         <tr>
                                             <td>5</td>
                                             <td>EP2</td>
                                             <td><a href="admn-evaluator-detail.html?id=ev005" class="tbl_link">박지현</a></td>
                                             <td>ev005</td>
+                                            <td>N</td>
+                                            <td>-</td>
                                         </tr>
                                         <tr>
                                             <td>6</td>
                                             <td>EP2</td>
                                             <td><a href="admn-evaluator-detail.html?id=ev006" class="tbl_link">정태영</a></td>
                                             <td>ev006</td>
+                                            <td>Y</td>
+                                            <td>
+                                                <button type="button" class="btn_tbl_down" data-file="정태영_제출서류.zip" title="정태영 제출서류 다운로드">
+                                                    <i class="svg-icon ico-download"></i> 다운로드
+                                                </button>
+                                            </td>
                                         </tr>
                                         <tr>
                                             <td>7</td>
                                             <td>EP2</td>
                                             <td><a href="admn-evaluator-detail.html?id=ev007" class="tbl_link">한상우</a></td>
                                             <td>ev007</td>
+                                            <td>N</td>
+                                            <td>-</td>
                                         </tr>
                                         <tr>
                                             <td>8</td>
                                             <td>EP2</td>
                                             <td><a href="admn-evaluator-detail.html?id=ev008" class="tbl_link">오세진</a></td>
                                             <td>ev008</td>
+                                            <td>Y</td>
+                                            <td>
+                                                <button type="button" class="btn_tbl_down" data-file="오세진_제출서류.zip" title="오세진 제출서류 다운로드">
+                                                    <i class="svg-icon ico-download"></i> 다운로드
+                                                </button>
+                                            </td>
                                         </tr>
                                         <tr>
                                             <td>9</td>
                                             <td>EP3</td>
                                             <td><a href="admn-evaluator-detail.html?id=ev009" class="tbl_link">강동원</a></td>
                                             <td>ev009</td>
+                                            <td>N</td>
+                                            <td>-</td>
                                         </tr>
                                         <tr>
                                             <td>10</td>
                                             <td>EP3</td>
                                             <td><a href="admn-evaluator-detail.html?id=ev010" class="tbl_link">윤서진</a></td>
                                             <td>ev010</td>
+                                            <td>Y</td>
+                                            <td>
+                                                <button type="button" class="btn_tbl_down" data-file="윤서진_제출서류.zip" title="윤서진 제출서류 다운로드">
+                                                    <i class="svg-icon ico-download"></i> 다운로드
+                                                </button>
+                                            </td>
                                         </tr>
                                     </tbody>
                                 </table>
