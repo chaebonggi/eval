@@ -36,51 +36,51 @@ p, span {
 }
 
 .w80 {
-  width: 8rem;
+  width: 8rem !important;
 }
 
 .w100 {
-  width: 10rem;
+  width: 10rem !important;
 }
 
 .w120 {
-  width: 12rem;
+  width: 12rem !important;
 }
 
 .w140 {
-  width: 14rem;
+  width: 14rem !important;
 }
 
 .w160 {
-  width: 16rem;
+  width: 16rem !important;
 }
 
 .w180 {
-  width: 18rem;
+  width: 18rem !important;
 }
 
 .w200 {
-  width: 20rem;
+  width: 20rem !important;
 }
 
 .w250 {
-  width: 25rem;
+  width: 25rem !important;
 }
 
 .w300 {
-  width: 30rem;
+  width: 30rem !important;
 }
 
 .w400 {
-  width: 40rem;
+  width: 40rem !important;
 }
 
 .w500 {
-  width: 50rem;
+  width: 50rem !important;
 }
 
 .w600 {
-  width: 60rem;
+  width: 60rem !important;
 }
 
 .wauto {
@@ -113,6 +113,49 @@ p, span {
 
 .mb20 {
   margin-bottom: 2rem !important;
+}
+
+.mt-1 {
+  margin-top: 1rem !important;
+}
+
+.mt-2 {
+  margin-top: 2rem !important;
+}
+
+.mt-3 {
+  margin-top: 3rem !important;
+}
+
+.mt-4 {
+  margin-top: 4rem !important;
+}
+
+.ta-left {
+  text-align: left !important;
+}
+.ta-left input,
+.ta-left select,
+.ta-left textarea {
+  text-align: left !important;
+}
+
+.ta-center {
+  text-align: center !important;
+}
+.ta-center input,
+.ta-center select,
+.ta-center textarea {
+  text-align: center !important;
+}
+
+.ta-right {
+  text-align: right !important;
+}
+.ta-right input,
+.ta-right select,
+.ta-right textarea {
+  text-align: right !important;
 }
 
 .gap-10 {
@@ -599,6 +642,43 @@ input.krds-input::placeholder {
   color: var(--color-gray);
   font-size: 1.4rem;
   opacity: 0.75;
+}
+
+.txt_guide {
+  display: block;
+  width: 100%;
+  font-size: 1.3rem !important;
+  line-height: 1.4;
+  color: var(--color-gray);
+}
+.txt_guide:empty {
+  display: none;
+}
+.txt_guide * {
+  font-size: 1.3rem !important;
+}
+.txt_guide.error, .txt_guide.danger {
+  color: #e03131;
+}
+.txt_guide.success, .txt_guide.comp {
+  color: #0ca649;
+}
+
+.krds-form-check {
+  --krds-form-check--button-margin-top: 0px !important;
+  display: inline-flex;
+  align-items: center;
+}
+.krds-form-check input[type=radio] ~ label,
+.krds-form-check input[type=checkbox] ~ label {
+  display: inline-flex;
+  align-items: center;
+}
+.krds-form-check input[type=radio] ~ label::before,
+.krds-form-check input[type=radio] ~ label::after,
+.krds-form-check input[type=checkbox] ~ label::before,
+.krds-form-check input[type=checkbox] ~ label::after {
+  margin-top: 0 !important;
 }
 
 .btn-group {
@@ -1244,6 +1324,7 @@ td .txt_diff {
 }
 
 .quant_eval_table .score_input {
+  display: inline-block !important;
   width: 11rem;
   height: 32px;
   text-align: center;

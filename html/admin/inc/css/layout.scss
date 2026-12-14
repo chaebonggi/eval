@@ -16,6 +16,7 @@ img { max-width: 100%; vertical-align: middle; }
 h1, h2, h3, h4, h5, h6 { margin: 0; padding: 0; }
 p, span { margin: 0; padding: 0; }
 
+
 // ==========================================
 // 공통 믹스인 (Mixins)
 // ==========================================
@@ -106,18 +107,18 @@ p, span { margin: 0; padding: 0; }
 // ==========================================
 // 공통 유틸리티 클래스
 // ==========================================
-.w80   { width: 8rem; }
-.w100  { width: 10rem; }
-.w120  { width: 12rem; }
-.w140  { width: 14rem; }
-.w160  { width: 16rem; }
-.w180  { width: 18rem; }
-.w200  { width: 20rem; }
-.w250  { width: 25rem; }
-.w300  { width: 30rem; }
-.w400  { width: 40rem; }
-.w500  { width: 50rem; }
-.w600  { width: 60rem; }
+.w80   { width: 8rem !important; }
+.w100  { width: 10rem !important; }
+.w120  { width: 12rem !important; }
+.w140  { width: 14rem !important; }
+.w160  { width: 16rem !important; }
+.w180  { width: 18rem !important; }
+.w200  { width: 20rem !important; }
+.w250  { width: 25rem !important; }
+.w300  { width: 30rem !important; }
+.w400  { width: 40rem !important; }
+.w500  { width: 50rem !important; }
+.w600  { width: 60rem !important; }
 .wauto { width: auto !important; }
 .full  { width: 100% !important; }
 
@@ -127,6 +128,22 @@ p, span { margin: 0; padding: 0; }
 .mt40 { margin-top: 4rem !important; }
 .mb10 { margin-bottom: 1rem !important; }
 .mb20 { margin-bottom: 2rem !important; }
+.mt-1 { margin-top: 1rem !important; }
+.mt-2 { margin-top: 2rem !important; }
+.mt-3 { margin-top: 3rem !important; }
+.mt-4 { margin-top: 4rem !important; }
+
+@each $align in left, center, right {
+    .ta-#{$align} {
+        text-align: #{$align} !important;
+
+        input,
+        select,
+        textarea {
+            text-align: #{$align} !important;
+        }
+    }
+}
 
 .gap-10 { gap: 1rem; }
 .gap-20 { gap: 2rem; }
@@ -538,6 +555,49 @@ input.krds-input {
     @include input;
 }
 
+.txt_guide {
+    display: block;
+    width: 100%;
+    font-size: 1.3rem !important;
+    line-height: 1.4;
+    color: var(--color-gray);
+
+    &:empty {
+        display: none;
+    }
+
+    * {
+        font-size: 1.3rem !important;
+    }
+
+    &.error,
+    &.danger {
+        color: #e03131;
+    }
+
+    &.success,
+    &.comp {
+        color: #0ca649;
+    }
+}
+.krds-form-check {
+    --krds-form-check--button-margin-top: 0px !important;
+    display: inline-flex;
+    align-items: center;
+
+    input[type="radio"] ~ label,
+    input[type="checkbox"] ~ label {
+        display: inline-flex;
+        align-items: center;
+    }
+
+    input[type="radio"] ~ label::before,
+    input[type="radio"] ~ label::after,
+    input[type="checkbox"] ~ label::before,
+    input[type="checkbox"] ~ label::after {
+        margin-top: 0 !important;
+    }
+}
 // ==========================================
 // 버튼 시스템 (.krds-btn)
 // ==========================================
@@ -1286,6 +1346,7 @@ td .txt_diff {
 // ==========================================
 .quant_eval_table {
     .score_input {
+        display: inline-block !important;
         width: 11rem;
         height: 32px;
         text-align: center;
