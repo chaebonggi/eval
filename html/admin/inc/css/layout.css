@@ -9,6 +9,21 @@ html, body {
   background-color: var(--color-background);
 }
 
+html {
+  font-size: 62.5% !important;
+}
+
+body {
+  font-size: 1.4rem !important;
+}
+
+section, header, footer, nav, main, article, aside,
+form, fieldset, legend, blockquote, figure, figcaption,
+div, span, p, ul, ol, li, dl, dt, dd, table, thead, tbody, tfoot, tr, th, td,
+label, a, strong, em, small, b, i {
+  font-size: inherit;
+}
+
 ul, ol, li {
   list-style: none;
   margin: 0;
@@ -1436,4 +1451,84 @@ td .txt_diff {
 }
 .btn_tbl_down:hover {
   background-color: #d2e4ff;
+}
+
+.cell_accordion_wrap {
+  width: 100%;
+}
+.cell_accordion_wrap .cell_accordion_head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+}
+.cell_accordion_wrap .btn_cell_arrow {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.6rem;
+  height: 2.6rem;
+  padding: 0;
+  border: 1px solid #d0d5dd;
+  border-radius: 4px;
+  background-color: var(--color-white);
+  color: #333333;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+.cell_accordion_wrap .btn_cell_arrow .material-symbols-outlined {
+  font-size: 2rem;
+  line-height: 1;
+  transition: transform 0.2s ease;
+}
+.cell_accordion_wrap .btn_cell_arrow.open .material-symbols-outlined {
+  transform: rotate(180deg);
+}
+.cell_accordion_wrap .btn_cell_arrow:hover {
+  background-color: #f4f6f9;
+}
+.cell_accordion_wrap .cell_accordion_box {
+  display: none;
+  margin-top: 1.2rem;
+}
+.cell_accordion_wrap .cell_accordion_box.open {
+  display: block;
+}
+
+.sub_detail_table {
+  width: 100%;
+  border-collapse: collapse;
+  border-top: 1px solid #8a94a6;
+  border-bottom: 1px solid #d0d5dd;
+  background-color: var(--color-white);
+}
+.sub_detail_table thead th {
+  background-color: #eef2f7 !important;
+  color: #232323;
+  font-size: 1.25rem !important;
+  font-weight: 700;
+  padding: 0.8rem 1rem !important;
+  border-right: 1px solid #dce1e9;
+  border-bottom: 1px solid #cfd6e0;
+  text-align: center;
+}
+.sub_detail_table thead th:last-child {
+  border-right: none;
+}
+.sub_detail_table tbody td {
+  font-size: 1.3rem !important;
+  padding: 0.8rem 1rem !important;
+  border-right: 1px solid #edf0f5;
+  border-bottom: 1px solid #edf0f5;
+  background-color: var(--color-white) !important;
+  text-align: center;
+}
+.sub_detail_table tbody td.tlt {
+  text-align: left;
+}
+.sub_detail_table tbody td:last-child {
+  border-right: none;
+}
+.sub_detail_table tbody tr:last-child td {
+  border-bottom: none;
 }

@@ -76,4 +76,20 @@ $(document).ready(function() {
     $modal.find('.file_drop_box').removeClass('has_file');
     $modal.find('.selected_file_name').text('');
   });
+  
+  // 아코디언
+  document.addEventListener("click", function (e) {
+	  var btn = e.target.closest(".js-cell-toggle");
+	  if (!btn) return;
+	
+	  var wrap = btn.closest(".cell_accordion_wrap");
+	  if (!wrap) return;
+	
+	  var box = wrap.querySelector(".cell_accordion_box");
+	  if (!box) return;
+	
+	  var isOpen = box.classList.toggle("open");
+	  btn.classList.toggle("open", isOpen);
+	  btn.setAttribute("aria-expanded", isOpen);
+  });
 });
