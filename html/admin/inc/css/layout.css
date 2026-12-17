@@ -916,8 +916,6 @@ input.krds-input::placeholder {
 .krds-table-wrap.tbl-type03 table.tbl.data tbody td .tbl_link {
   color: var(--color-primary);
   font-weight: 600;
-  text-decoration: underline;
-  text-underline-offset: 3px;
   display: inline-block;
   transition: color 0.15s, opacity 0.15s;
 }
