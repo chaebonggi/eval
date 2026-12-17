@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>평가관리시스템 - 문의하기 상세</title>
+    <link rel="preload" as="style" crossorigin="anonymous" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css" />
+    <link rel="preload" href="https://code.jquery.com/jquery-2.2.4.min.js" as="script">
+    <script src="https://code.jquery.com/jquery-2.2.4.min.js" integrity="sha256-BbhdlvQf/xTY9gja0Dq3HiwQF8LaCRTXxZKRutelT44=" crossorigin="anonymous"></script>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" />
+    <link rel="stylesheet" href="inc/css/krds.min.css" />
+    <link rel="stylesheet" href="inc/css/common.min.css" />
+    <link rel="stylesheet" href="inc/css/layout.min.css" />
+    <script src="inc/js/krds.min.js"></script>
+    <script src="inc/js/script.js"></script>
+</head>
+<body>
+    <header>
+        <div>
+            <div><h1>청년농업인 영농정착원사업 평가시스템</h1></div>
+            <div class="year">2026년도</div>
+        </div>
+        <div><a href="/"><img src="images/logo_epis.svg" alt="평가관리시스템 로고" /></a></div>
+        <div class="usr_info">
+            <div class="badge usr03">관리자</div>
+            <div class="usr_menu">홍길동님, 안녕하세요!</div>
+            <div class="usr_menu">
+                <span class="material-symbols-outlined">stat_minus_1</span>
+                <div class="usr_menu_list">
+                    <ul>
+                        <li><a href="javascript:void(0)"><span class="material-symbols-outlined">person</span>정보변경</a></li>
+                        <li><a href="javascript:void(0)"><span class="material-symbols-outlined">logout</span>로그아웃</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </header>
+    <section>
+        <div class="snb_wrap">
+            <ul>
+                <li>
+                    <span class="stit">회원 관리</span>
+                    <div><span class="material-symbols-outlined">patient_list</span><a href="admn-user-list.html" class="d1">대상자 관리</a></div>
+                    <div><span class="material-symbols-outlined">manage_accounts</span><a href="admn-evaluator-list.html" class="d1">평가위원 관리</a></div>
+                </li>
+                <li>
+                    <span class="stit">평가 관리</span>
+                    <div><span class="material-symbols-outlined">task_alt</span><a href="admn-eval-qual-list.html" class="d1">정성평가 관리</a></div>
+                    <div><span class="material-symbols-outlined">person_search</span><a href="admn-eval-score-list.html" class="d1">대상자별 평가점수</a></div>
+                    <div><span class="material-symbols-outlined">grading</span><a href="admn-eval-rater-list.html" class="d1">평가자별 점수관리</a></div>
+                    <div><span class="material-symbols-outlined">edit_square</span><a href="admn-quant-eval-list.html" class="d1">정량평가 관리</a></div>
+                    <div><span class="material-symbols-outlined">fact_check</span><a href="admn-eval-total-list.html" class="d1">종합평가 결과</a></div>
+                </li>
+                <li>
+                    <span class="stit">서류 관리</span>
+                    <div><span class="material-symbols-outlined">app_registration</span><a href="admn-doc-list.html" class="d1">평가위원 제출서류</a></div>
+                </li>
+                <li>
+                    <span class="stit">문의 관리</span>
+                    <div><span class="material-symbols-outlined">help</span><a href="admn-qna-list.html" class="d1 active">문의하기</a></div>
+                </li>
+                <li>
+                    <span class="stit">통계</span>
+                    <div><span class="material-symbols-outlined">web</span><a href="admn-stat-summary.html" class="d1">전체 평가요약</a></div>
+                    <div><span class="material-symbols-outlined">travel_explore</span><a href="admn-stat-region.html" class="d1">지역별 통계</a></div>
+                </li>
+            </ul>
+            <div class="copyright">Copyright &copy; 2026 농림축산식품부.<br/>All Rights Reserved.</div>
+        </div>
+
+        <div class="container">
+            <div class="ap_content full_width">
+                <div class="breadcrumb">
+                    <ul>
+                        <li>홈</li>
+                        <li>문의 관리</li>
+                        <li>문의하기</li>
+                        <li>문의 상세</li>
+                    </ul>
+                </div>
+                <div class="flex jcbetween aibottom">
+                    <h2>문의 상세</h2>
+                </div>
+                <div class="contents_wrap info_wrap">
+                    <!-- 1. 문의 기본정보 및 원글 -->
+                    <div class="flex jcs alc mb10">
+                        <p class="tit">문의 내용</p>
+                        <span class="label_status comp">답변완료</span>
+                    </div>
+                    <div class="respon-table">
+                        <div class="table-item">제목</div>
+                        <div class="table-item merge-rest">
+                            <span class="txt_static">부품목은 최대 몇 개까지 등록 가능한가요?</span>
+                        </div>
+
+                        <div class="table-item">작성자</div>
+                        <div class="table-item">
+                            <span class="txt_static">경기-수원시-001</span>
+                        </div>
+                        <div class="table-item">등록일</div>
+                        <div class="table-item">
+                            <span class="txt_static">2026-12-14</span>
+                        </div>
+
+                        <div class="table-item">내용</div>
+                        <div class="table-item merge-rest">
+                            <div class="qna_content_box">복합영농으로 신청하려고 하는데 주품목 외에 부품목을 3개 이상 넣을 수 있는지 궁금합니다.
+추가로 부품목별 판매계획도 모두 각각 작성해야 하는지 함께 안내 부탁드립니다.</div>
+                        </div>
+                    </div>
+
+                    <!-- 2. 대화형 스레드 (답변대기 건은 해당 영역 미노출) -->
+                    <div class="qna_thread_wrap">
+                        <!-- 관리자 답변 (기본 보기 상태) -->
+                        <div class="qna_thread_item is_admin">
+                            <div class="qna_thread_head">
+                                <div class="qna_role_wrap">
+                                    <span class="material-symbols-outlined">chat</span>
+                                    <span>관리자 답변</span>
+                                </div>
+                                <div class="qna_meta_wrap">
+                                    <span class="qna_date">2026-12-15</span>
+                                    <button type="button" class="qna_btn_mini js-reply-edit">수정</button>
+                                    <button type="button" class="qna_btn_mini danger js-reply-delete">삭제</button>
+                                </div>
+                            </div>
+                            <div class="qna_thread_body">안녕하세요. 평가관리시스템 담당자입니다.
+부품목은 최대 5개까지 등록 가능하며, 3단계 판매계획에서 주품목과 등록한 부품목별 비중 합계가 100.0%가 되도록 각각 작성해 주셔야 합니다.
+감사합니다.</div>
+                        </div>
+
+                        <!-- 관리자 답변 (수정 버튼 클릭 시 상태 예시) -->
+                        <div class="qna_thread_item is_admin is_editing">
+                            <div class="qna_thread_head">
+                                <div class="qna_role_wrap">
+                                    <span class="material-symbols-outlined">edit</span>
+                                    <span>관리자 답변 수정</span>
+                                </div>
+                                <div class="qna_meta_wrap">
+                                    <span class="qna_date">2026-12-15</span>
+                                </div>
+                            </div>
+                            <div class="qna_edit_box">
+                                <textarea name="replyEditContent" placeholder="수정할 답변 내용을 입력해 주세요.">안녕하세요. 평가관리시스템 담당자입니다.
+부품목은 최대 5개까지 등록 가능하며, 3단계 판매계획에서 주품목과 등록한 부품목별 비중 합계가 100.0%가 되도록 각각 작성해 주셔야 합니다.
+감사합니다.</textarea>
+                                <div class="qna_edit_foot">
+                                    <button type="button" class="krds-btn nomal js-reply-cancel">취소</button>
+                                    <button type="button" class="krds-btn btn_confirm js-reply-save">저장</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 사용자 추가질문 -->
+                        <div class="qna_thread_item is_user">
+                            <div class="qna_thread_head">
+                                <div class="qna_role_wrap">
+                                    <span class="material-symbols-outlined">person</span>
+                                    <span>추가질문</span>
+                                </div>
+                                <div class="qna_meta_wrap">
+                                    <span class="qna_date">2026-12-16</span>
+                                </div>
+                            </div>
+                            <div class="qna_thread_body">감사합니다. 그러면 1년차와 5년차에 등록하는 부품목이 달라도 상관없나요?</div>
+                        </div>
+                    </div>
+
+                    <!-- 3. 관리자 답변 작성 영역 -->
+                    <form id="qnaReplyForm" onsubmit="return false;">
+                        <div class="qna_reply_box">
+                            <div class="qna_reply_head">
+                                <span class="reply_tit">답변 작성</span>
+                            </div>
+                            <div class="qna_reply_body">
+                                <textarea id="replyContent" name="replyContent" placeholder="답변 내용을 입력해 주세요."></textarea>
+                            </div>
+                            <div class="qna_reply_foot">
+                                <button type="button" class="krds-btn btn_confirm" id="btnReplySubmit">답변 등록</button>
+                            </div>
+                        </div>
+                    </form>
+
+                    <!-- 4. 하단 버튼 영역 -->
+                    <div class="btn-group jcc mt30">
+                        <button type="button" class="krds-btn nomal" id="btnList" onclick="location.href='admn-qna-list.html'">목록</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+</body>
+</html>
