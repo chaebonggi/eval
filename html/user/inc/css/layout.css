@@ -3037,3 +3037,190 @@ section .container .ap_content.dashboard_page {
     transform: rotate(360deg);
   }
 }
+.pagination_wrap {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 4px;
+  margin-top: 24px;
+}
+.pagination_wrap .page_btn,
+.pagination_wrap button,
+.pagination_wrap a {
+  min-width: 32px;
+  height: 32px;
+  padding: 0 6px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.3rem;
+  border: 1px solid var(--color-border);
+  background-color: var(--color-white);
+  border-radius: 3px;
+  color: #555;
+  cursor: pointer;
+  text-decoration: none;
+  box-sizing: border-box;
+}
+.pagination_wrap .page_btn:hover:not(.active),
+.pagination_wrap button:hover:not(.active),
+.pagination_wrap a:hover:not(.active) {
+  background-color: var(--color-background);
+}
+.pagination_wrap .page_btn.active,
+.pagination_wrap button.active,
+.pagination_wrap a.active {
+  background-color: var(--color-primary);
+  border-color: var(--color-primary);
+  color: var(--color-white);
+  font-weight: 700;
+}
+
+.qna_list_cell {
+  display: block;
+  text-align: left;
+}
+.qna_list_cell .qna_title {
+  display: block;
+  font-size: 1.35rem;
+  font-weight: 600;
+  color: var(--color-text);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.qna_list_cell:hover .qna_title {
+  color: var(--color-primary);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.qna_empty {
+  padding: 80px 16px !important;
+  text-align: center !important;
+  color: var(--color-gray2);
+  font-size: 1.35rem;
+  line-height: 1.6;
+}
+
+.qna_detail_head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--color-border);
+}
+.qna_detail_head .qna_subject {
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: var(--color-text);
+  line-height: 1.4;
+}
+.qna_detail_head .qna_meta {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+  color: var(--color-gray2);
+}
+.qna_detail_head .qna_meta span {
+  font-size: 1.25rem;
+}
+
+.qna_body_text {
+  padding: 24px 4px;
+  font-size: 1.35rem;
+  line-height: 1.7;
+  color: var(--color-text);
+  white-space: pre-line;
+}
+
+.qna_answer_box {
+  margin-top: 12px;
+  border: 1px solid var(--color-lightblue2);
+  border-radius: 8px;
+  background-color: var(--color-lightblue);
+  padding: 20px;
+}
+.qna_answer_box.is_user {
+  background-color: var(--color-background);
+  border-color: var(--color-border);
+}
+.qna_answer_box.is_user .qna_answer_head {
+  border-bottom-color: var(--color-border);
+}
+.qna_answer_box.is_user .qna_answer_head .qna_answer_badge {
+  color: var(--color-text);
+}
+.qna_answer_box .qna_answer_head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-bottom: 10px;
+  margin-bottom: 12px;
+  border-bottom: 1px solid var(--color-lightblue2);
+}
+.qna_answer_box .qna_answer_head .qna_answer_badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: var(--color-primary);
+}
+.qna_answer_box .qna_answer_head .qna_answer_date {
+  font-size: 1.25rem;
+  color: var(--color-gray2);
+}
+.qna_answer_box .qna_answer_content {
+  font-size: 1.35rem;
+  line-height: 1.7;
+  color: var(--color-text);
+  white-space: pre-line;
+}
+
+.qna_reply_form {
+  margin-top: 24px;
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  overflow: hidden;
+  background-color: var(--color-white);
+}
+.qna_reply_form .sub_tit {
+  font-size: 1.3rem;
+  font-weight: 600;
+  padding: 10px 14px;
+  background-color: var(--color-background);
+  border-bottom: 1px solid var(--color-border);
+}
+.qna_reply_form textarea {
+  width: 100%;
+  min-height: 120px;
+  border: none;
+  border-radius: 0 0 8px 8px;
+  outline: none;
+  resize: none;
+  box-sizing: border-box;
+  padding: 12px;
+  font-size: 1.3rem;
+  line-height: 1.4;
+  overflow-y: hidden;
+  min-height: 110px;
+}
+.qna_reply_form .qna_reply_foot {
+  display: flex;
+  justify-content: flex-end;
+  padding: 10px 14px;
+  border-top: 1px solid var(--color-border);
+  background-color: var(--color-background);
+}
+.qna_reply_form .qna_reply_foot button {
+  font-size: 1.4rem;
+  background-color: var(--color-primary);
+  border: 1px solid var(--color-primary);
+  color: var(--color-white);
+  padding: 8px 16px;
+  border-radius: 4px;
+  cursor: pointer;
+}
